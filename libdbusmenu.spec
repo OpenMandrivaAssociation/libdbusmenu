@@ -19,7 +19,7 @@
 Summary:	Library for applications to pass a menu scructure accross DBus
 Name:		libdbusmenu
 Version:	16.04.0
-Release:	6
+Release:	7
 License:	LGPLv3
 Group:		System/Libraries
 Url:		https://launchpad.net/dbusmenu
@@ -237,12 +237,12 @@ autoreconf -vif
 }
 
 pushd %{name}-gtk3-%{version}
-sed -i -e 's@^#!.*python$@#!/usr/bin/python2@' tools/dbusmenu-bench
+sed -i -e 's@^#!.*python.*@#!/usr/bin/python@' tools/dbusmenu-bench
 build --with-gtk=3
 popd
 
 pushd %{name}-%{version}
-sed -i -e 's@^#!.*python$@#!/usr/bin/python2@' tools/dbusmenu-bench
+sed -i -e 's@^#!.*python.*@#!/usr/bin/python@' tools/dbusmenu-bench
 build --with-gtk=2
 popd
 
